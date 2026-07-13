@@ -1,0 +1,78 @@
+---
+layout: default
+---
+
+<article class="project-page">
+  <header class="project-header">
+    <a class="back-link" href="{{ '/projects/' | relative_url }}">
+      ← All projects
+    </a>
+
+    <p class="eyebrow">
+      {{ page.type | default: "Software project" }}
+    </p>
+
+    <h1>{{ page.title }}</h1>
+
+    <p class="project-summary">
+      {{ page.summary }}
+    </p>
+
+    {% if page.technologies %}
+    <ul class="tag-list tag-list-large tech-stack" aria-label="Technologies used">
+
+    {% for tech in page.technologies %}
+
+    <li title="{{ tech.name }}">
+
+    {% if tech.type == "devicon" %}
+
+    <i class="{{ tech.icon }} colored"></i>
+
+    {% elsif tech.type == "svg" %}
+
+    <img
+        src="{{ '/assets/icons/' | append: tech.icon | relative_url }}"
+        alt="{{ tech.name }}"
+        class="tech-icon">
+
+    {% endif %}
+
+    <span>{{ tech.name }}</span>
+
+    </li>
+
+    {% endfor %}
+
+    </ul>
+    {% endif %}
+
+    <div class="project-actions">
+      {% if page.github %}
+        <a
+          class="button button-primary"
+          href="{{ page.github }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View repository
+        </a>
+      {% endif %}
+
+      {% if page.demo %}
+        <a
+          class="button button-secondary"
+          href="{{ page.demo }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View live site
+        </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="project-body prose">
+    {{ content }}
+  </div>
+</article>
